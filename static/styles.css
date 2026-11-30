@@ -172,6 +172,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .landing-shell, .history-shell { width: min(100% - 64px, 1360px); margin: 0 auto; }
 .site-header { display: flex; min-height: 76px; align-items: center; justify-content: space-between; border-bottom: 1px solid #dedbd3; }
 .site-wordmark { color: var(--ink); font-size: 11px; font-weight: 750; letter-spacing: 1.8px; text-decoration: none; }
+.site-wordmark .brand-byline { margin-left: 9px; color: var(--muted); font-size: 8px; font-weight: 650; letter-spacing: 1.25px; }
 .site-nav { display: flex; align-items: center; gap: 30px; }
 .site-nav a { color: #64716a; font-size: 11px; text-decoration: none; transition: color .18s ease; }
 .site-nav a:hover { color: var(--accent-dark); }

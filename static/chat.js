@@ -105,7 +105,7 @@ function addMessage(text, role, html = '') {
 
   const label = document.createElement('p');
   label.className = 'message-label';
-  label.textContent = role === 'user' ? 'YOU' : 'AEROBAY AERO EXPLORER · LEARNING GUIDE';
+  label.textContent = role === 'user' ? 'YOU' : 'AERIS · AEROSPACE GUIDE';
 
   const content = document.createElement('div');
   content.className = 'answer-content';
@@ -238,9 +238,9 @@ function saveConversation() {
 function restoreConversation() {
   if (!currentConversation) {
     addMessage(
-      'Welcome to AeroBay Aero Explorer, an independent student learning demo. Ask about flight, aircraft, space, or aerospace engineering.',
+      'Welcome to AERIS. Explore aviation, flight, space, engineering, or AeroBay’s aerospace learning programs.',
       'assistant',
-      '<p>Welcome to AeroBay Aero Explorer, an independent student learning demo. Ask about flight, aircraft, space, or aerospace engineering.</p>',
+      '<p>Welcome to AERIS. Explore aviation, flight, space, engineering, or AeroBay’s aerospace learning programs.</p>',
     );
     return;
   }

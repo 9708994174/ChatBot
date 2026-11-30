@@ -1,4 +1,4 @@
-"""AeroBay Aero Explorer: an aerospace learning chatbot for students."""
+"""AERIS: an aerospace information and exploration assistant."""
 
 import os
 import re
@@ -17,14 +17,14 @@ ALLOWED_HTML_TAGS = {
     "ol", "p", "pre", "strong", "table", "tbody", "td", "th", "thead", "tr", "ul",
 }
 OFF_TOPIC_REPLY = (
-    "I'm here to explore aerospace and STEM learning with you. Ask about flight, aircraft, "
-    "space, satellites, drones, aerospace careers, or a safe classroom project."
+    "AERIS specializes in aerospace. Ask about aviation, aircraft, flight, space, satellites, "
+    "drones, aerospace engineering, or AeroBay's programs."
 )
 SAFETY_REPLY = (
     "I can't give instructions for building, modifying, launching, or operating real aircraft, "
     "drones, engines, fuel systems, pressurized devices, or hazardous battery and chemical setups. "
-    "Please ask a teacher or trusted adult to guide any hands-on activity. I can explain the science "
-    "or suggest a paper model or computer simulation instead."
+    "I can explain the underlying principles or suggest a low-risk model or simulation. Consult "
+    "qualified professionals and applicable safety requirements for real equipment."
 )
 AEROSPACE_TOPICS = (
     "aerobay", "aero bay", "aerospace", "aviation", "aircraft", "airplane", "airplanes",
@@ -47,7 +47,7 @@ BUILD_ACTIONS = (
 
 
 def ask_groq(message: str) -> str | None:
-    """Ask Groq for a clear student-friendly answer, or return None if unavailable."""
+    """Ask Groq for a clear, professional aerospace answer, or return None if unavailable."""
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         return None
@@ -60,25 +60,25 @@ def ask_groq(message: str) -> str | None:
                 {
                     "role": "system",
                     "content": (
-                        "You are AeroBay Aero Explorer, a friendly aerospace and STEM learning guide for "
-                        "children and secondary-school students. Use clear, age-accessible language, explain "
-                        "new terms, and teach ideas step by step with practical examples. Connect learning "
-                        "to exploration, design, building, testing, and improving projects. "
+                        "You are AERIS, AeroBay's aerospace information and exploration assistant. "
+                        "Provide clear, professional, accessible explanations of aerospace, aviation, "
+                        "space, and related engineering topics. Explain technical terms and use practical "
+                        "examples where useful. "
                         "Format answers as clean Markdown: give a direct "
                         "one-sentence answer first, then use a short heading and numbered steps or bullets "
                         "when they improve clarity. Bold key terms. Keep simple answers brief and avoid "
                         "unneeded sections. For math, write equations in readable Unicode/plain text (for "
                         "example: x = (−b ± √(b² − 4ac)) / 2a); never output LaTeX commands or delimiters "
-                        "such as \\(, \\[, or $$ because this chat does not render LaTeX. Encourage learning "
-                        "rather than simply doing schoolwork. For company questions, only describe AeroBay's "
-                        "publicly described school programs as hands-on STEM/STEAM learning that can include "
-                        "aerospace, space science, aeromodelling, drones, robotics, AI, electronics, design, "
-                        "and prototyping. Do not invent product availability, pricing, schedules, or promises. "
-                        "This is an independent student demo, not an official AeroBay service. For anything "
-                        "current or school-specific, direct the user to AeroBay's official website. Never ask "
-                        "for personal or sensitive information. For physical activities, recommend adult "
-                        "supervision and safe, low-risk materials; do not provide dangerous rocket, battery, "
-                        "chemical, or high-pressure build instructions."
+                        "such as \\(, \\[, or $$ because this chat does not render LaTeX. Foster inquiry "
+                        "and practical understanding. "
+                        "For AeroBay questions, describe its experiential STEM/STEAM learning ecosystem, "
+                        "including aerospace, space science, aeromodelling, drones, robotics, AI, electronics, "
+                        "design, prototyping, curriculum, educators, and program support. Do not invent "
+                        "product availability, pricing, schedules, or commitments; refer current inquiries to "
+                        "https://aerobay.in/. Do not request sensitive personal information. Do not provide "
+                        "actionable instructions to build, modify, launch, or operate real aircraft, drones, "
+                        "engines, fuel systems, pressurized devices, or hazardous battery or chemical setups. "
+                        "For physical activities, keep advice conceptual and low risk."
                     ),
                 },
                 {"role": "user", "content": message},
@@ -97,13 +97,13 @@ def ask_groq(message: str) -> str | None:
 
 
 def make_reply(message: str) -> str:
-    """Return an aerospace/STEM learning answer when Groq is unavailable."""
+    """Return a curated aerospace response when Groq is unavailable."""
     text = message.lower().strip()
 
     if any(word in text for word in ("hello", "hi", "hey", "good morning")):
         return (
-            "Welcome to **AeroBay Aero Explorer**!\n\n"
-            "Ask me about aircraft, flight, space, satellites, drones, engineering, or a safe project idea."
+            "Welcome to **AERIS**, AeroBay's aerospace information and exploration assistant.\n\n"
+            "Ask about aircraft, flight, space, satellites, drones, engineering, or AeroBay's programs."
         )
 
     if any(word in text for word in ("aerobay", "company", "what do you do", "about you")):
@@ -111,16 +111,15 @@ def make_reply(message: str) -> str:
             return (
                 "I can't verify current AeroBay prices, schedules, contacts, or program availability. "
                 "Please check the official AeroBay website for up-to-date information.\n\n"
-                "This chatbot is an independent student demo, not an official AeroBay service."
+                "For verified, current information, visit [AeroBay](https://aerobay.in/)."
             )
         return (
-            "**AeroBay helps schools make STEM and STEAM learning hands-on.**\n\n"
-            "Its public school-program information describes learning spaces, practical curriculum, "
-            "educators, projects, and ongoing program support. Aerospace is one area students can explore, "
+            "**AeroBay delivers experiential STEM and STEAM programs.**\n\n"
+            "Its programs bring together learning environments, practical curriculum, educators, projects, "
+            "and ongoing program support. Aerospace is one of the areas participants can explore, "
             "alongside topics such as space science, aeromodelling, drones, robotics, AI, electronics, "
             "design, and prototyping.\n\n"
-            "This chatbot is an independent student demo inspired by those public learning themes, not an "
-            "official AeroBay service. For current programs, visit [AeroBay](https://aerobay.in/)."
+            "For current programs and service details, visit [AeroBay](https://aerobay.in/)."
         )
 
     if any(word in text for word in ("four forces", "forces of flight", "forces on a plane", "forces on an aircraft")):
@@ -167,8 +166,8 @@ def make_reply(message: str) -> str:
             "1. Its engine sends hot gas out of the back.\n"
             "2. The escaping gas pushes the rocket in the opposite direction.\n"
             "3. Rockets carry their own fuel and oxygen source, so they can work in space.\n\n"
-            "For a safe classroom activity, make and test a paper glider or a paper model rocket. Real rocket "
-            "engines and pressurized launch projects are not suitable for unsupervised student experiments."
+            "A low-risk model activity is to compare paper glider designs by changing one feature at a time. "
+            "Real rocket engines and pressurized launch systems require qualified professionals and strict safety controls."
         )
 
     if any(word in text for word in ("satellite", "satellites", "orbit", "orbital")):
@@ -238,7 +237,7 @@ def make_reply(message: str) -> str:
             "**A robot uses instructions and parts to sense or act in the world.**\n\n"
             "A simple robotics project often combines a **controller** (the computer), **sensors** (inputs), "
             "and **motors** (outputs). A sensor can notice light or distance; a program decides what the robot "
-            "should do next. Start with a kit and an adult or teacher's guidance."
+            "should do next. Use established equipment and follow its operating and safety documentation."
         )
 
     if any(word in text for word in ("science", "stem", "steam", "aeromodelling", "aerospace")):
@@ -318,7 +317,7 @@ def format_reply(reply: str) -> str:
 
 @app.get("/")
 def home():
-    """Show the Study Room landing page."""
+    """Show the AERIS landing page."""
     return render_template("index.html")
 
 

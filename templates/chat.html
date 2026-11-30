@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f1ec">
-  <title>Aerospace conversation — AeroBay Aero Explorer</title>
+  <title>AERIS — Aerospace conversation</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
 </head>
 <body class="chat-page">
   <div class="chat-shell">
     <header class="site-header chat-site-header">
-      <a class="site-wordmark" href="/">AEROBAY AERO EXPLORER</a>
+      <a class="site-wordmark" href="/">AERIS<span class="brand-byline">BY AEROBAY</span></a>
       <nav class="site-nav" aria-label="Conversation navigation">
         <a href="/">Home</a>
         <button id="history-toggle" class="history-toggle" type="button" aria-controls="history-panel" aria-expanded="false" aria-label="Open conversation history" title="Conversation history">History</button>
@@ -21,9 +21,9 @@
 
     <main class="chat-main">
       <header class="chat-heading">
-        <p class="eyebrow">AEROSPACE LEARNING</p>
-        <h1>What are you curious about?</h1>
-        <p class="chat-intro">Ask about flight, aircraft, space, or engineering. Type or use your microphone.</p>
+        <p class="eyebrow">AEROSPACE INTELLIGENCE</p>
+        <h1>Explore aerospace.</h1>
+        <p class="chat-intro">Ask about aviation, flight, space, engineering, or AeroBay’s programs. Type or use your microphone.</p>
       </header>
 
       <div id="messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
@@ -39,17 +39,17 @@
           </button>
           <button id="send-button" class="primary-link send-question" type="submit"><span>Send</span><span aria-hidden="true">↑</span></button>
         </form>
-        <div class="compose-footnote"><span>Press Enter to send · Shift + Enter for a new line</span><span>Keep personal information private</span></div>
+        <div class="compose-footnote"><span>Press Enter to send · Shift + Enter for a new line</span><span>Do not share sensitive information</span></div>
       </div>
     </main>
 
-    <footer class="chat-footer">AI responses can be inaccurate. Check important information with your teacher or class materials.</footer>
+    <footer class="chat-footer">AI-generated information may be inaccurate. Verify technical and operational details with authoritative sources.</footer>
   </div>
 
   <div id="history-backdrop" class="history-backdrop" hidden></div>
   <aside id="history-panel" class="history-panel" aria-label="Conversation history" aria-hidden="true" inert>
     <div class="history-panel-header">
-      <div><p class="eyebrow">AEROSPACE LEARNING</p><h2>History</h2></div>
+      <div><p class="eyebrow">AERIS · AEROSPACE INTELLIGENCE</p><h2>History</h2></div>
       <button id="history-close" class="history-close" type="button" aria-label="Close conversation history">×</button>
     </div>
     <a class="history-new-chat" href="/chat"><span aria-hidden="true">＋</span> New conversation</a>
