@@ -24,7 +24,7 @@ You need Python 3.10 or newer, internet access while installing packages, and a 
    - Windows PowerShell: `py -m venv .venv` then `.venv\Scripts\Activate.ps1`
    - macOS/Linux: `python3 -m venv .venv` then `source .venv/bin/activate`
 4. Install dependencies: `python -m pip install -r requirements.txt`
-5. Create a Groq account and API key from the Groq console. Copy `.env.example` to `.env` and paste the key after `GROQ_API_KEY=`. In Windows PowerShell, run `Copy-Item .env.example .env`, then open `.env` in VS Code and paste your key. Keep `.env` private; it is ignored by Git.
+5. To enable Groq, create a local `.env` file in the project root containing `GROQ_API_KEY=your-key` and `GROQ_MODEL=openai/gpt-oss-20b`. Get the key from the Groq console and keep it private; `.env` is ignored by Git. This step is optional—the aerospace fallback works without a key.
 6. Start the website: `python app.py`
 7. Open `http://127.0.0.1:5000` in a browser.
 8. To stop the local server, focus the terminal and press **Ctrl+C**.
@@ -95,8 +95,6 @@ Explain that an API lets the Python server ask another service for an answer. `a
 
 Try **Get started**, an unknown topic, an empty submission, and a long message. Test voice input if the browser supports it and allow microphone access only for the local app. Start a conversation, open History from the chat page, then reopen and delete a saved chat. Ask students to explain the trip from the form, to JavaScript, to Python, and back.
 
-Run the automated checks with `python -m unittest discover -s tests`.
-
 ## Student challenges
 
 1. Add a **history** topic with a friendly study tip.
@@ -128,7 +126,5 @@ Run the automated checks with `python -m unittest discover -s tests`.
 - `static/styles.css` — visual styling and responsive behavior.
 - `static/chat.js` — chat requests, voice input/read-aloud, and local history persistence.
 - `static/history.js` — history list rendering and delete actions.
-- `tests/test_chat.py` — tests for aerospace fallback coverage, scope, child safety, and the grade-free chat API.
 - `render.yaml` — Render Blueprint for deploying the full Flask app.
-- `.env.example` — safe template for local Groq settings; copy to `.env` and add a key.
 - `requirements.txt` — Python packages needed to run the app.
