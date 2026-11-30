@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: aerobay-aero-explorer
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    envVars:
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
