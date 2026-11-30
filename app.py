@@ -356,5 +356,11 @@ def chat():
 
 
 if __name__ == "__main__":
-    # Debug mode is useful while learning; do not use it for a public deployment.
-    app.run(debug=True)
+    # Render requires binding to all interfaces and the port it assigns.
+    # Keep debug mode opt-in so deployment never exposes the debugger by default.
+    debug = os.getenv("FLASK_DEBUG", "").lower() in {"1", "true", "yes"}
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "5000")),
+        debug=debug,
+    )

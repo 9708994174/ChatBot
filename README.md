@@ -39,11 +39,13 @@ If you don't add an API key, the site still runs using the local rule-based fall
 
 1. Push this repository to GitHub and sign in to Render.
 2. In Render, choose **New → Blueprint**, connect this repository, and select the `main` branch. Render reads `render.yaml` and proposes the `aerobay-aero-explorer` web service.
-3. Apply the Blueprint and wait for the first deploy. It installs `requirements.txt` and starts the app with Gunicorn.
+3. Apply the Blueprint and wait for the first deploy. It installs `requirements.txt` and starts Gunicorn bound to `0.0.0.0:$PORT`.
 4. The Groq key is optional. Without it, the aerospace fallback works. To enable AI answers, open the service's **Environment** settings in Render, add `GROQ_API_KEY`, paste the key there, save, and redeploy. Never put the key in `render.yaml` or GitHub.
 5. Open the service's `onrender.com` URL and test the home page, **Start exploring**, a safe aerospace question, and History. Browser microphone permission is needed for voice input.
 
 The included [render.yaml](render.yaml) configures the Python service, health check, Gunicorn start command, and default model. If you specifically want Vercel for the frontend, the project first needs a frontend/API split; do not deploy the current Jinja templates as a static Vercel site unchanged.
+
+If the Render log says `Running 'python app.py'` and then reports that it only opened a port on `localhost`, Render is using a Dashboard start-command override instead of the Blueprint command. In **Render → your service → Settings → Build & Deploy**, change **Start Command** to `gunicorn --bind 0.0.0.0:$PORT app:app`, save, and redeploy. The development command `python app.py` is also configured to bind to Render's `PORT`, but Gunicorn is the recommended production server. The debugger is off unless `FLASK_DEBUG=1` is explicitly set.
 
 ## What this tutor covers
 
